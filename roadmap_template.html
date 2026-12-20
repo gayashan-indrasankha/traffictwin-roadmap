@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrafficTwin AI — Team Roadmap & Progress Tracker</title>
+<meta name="claude:search" content="A step-by-step project roadmap and progress tracker for a five-person traffic machine learning project. Team members filter tasks by owner and phase, copy ready-made AI agent prompts for every task and step, and tick off steps to track progress. Navy header, phase sections and colour-coded task cards, like a checklist or project plan.">
+<style>
+:root{
+  --navy:#0b2545; --navy2:#13315c; --blue:#1d4ed8; --blue-soft:#e8efff; --bg:#f4f6fb; --card:#ffffff;
+  --text:#0f172a; --muted:#5b6b82; --line:#e3e8f1; --ok:#15803d; --ok-soft:#e7f6ec; --warn:#b45309; --warn-soft:#fff4e0;
+  --code:#0f1b33; --radius:14px;
+  --c-Gayashan:#7c3aed; --c-Lasal:#0891b2; --c-Yasith:#16a34a; --c-Hesara:#ea580c; --c-Pasindu:#db2777;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--blue)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+code{background:var(--blue-soft);padding:1px 5px;border-radius:5px;font-size:.9em}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(11,37,69,.25)}
+.top-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;min-width:250px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#22d3ee);display:grid;place-items:center;font-weight:800;color:#06213f}
+.brand h1{font-size:17px;margin:0;line-height:1.2}
+.brand small{color:#b9c7dd;font-size:12px}
+.overall{flex:1;min-width:260px}
+.overall .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:#cdd8ea;margin-bottom:5px}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#4ade80);border-radius:99px;transition:width .35s}
+.sync{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:11.5px;background:rgba(255,255,255,.14);color:#dbe5f3}
+.sync.live{background:#16a34a;color:#fff}
+.sync.err{background:#b45309;color:#fff}
+.by{display:block;font-size:11.5px;color:var(--ok);margin-top:2px}
+.me{border:0;border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(11,37,69,.55);display:grid;place-items:center;z-index:60;padding:16px}
+.modal[hidden]{display:none}
+.modal form{background:#fff;border-radius:16px;padding:22px 24px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 4px}.modal p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.modal label{display:block;font-size:13px;font-weight:600;color:var(--navy2);margin:10px 0 4px}
+.modal select,.modal input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:16px}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.modal .err{color:#b91c1c;font-size:13px;min-height:18px;margin-top:6px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls select,.controls input[type=search]{border:0;border-radius:9px;padding:8px 10px;font:inherit;font-size:13.5px;background:#fff;color:var(--text)}
+.controls input[type=search]{width:190px}
+.tgl{display:flex;align-items:center;gap:6px;font-size:13px;color:#dbe5f3;cursor:pointer;user-select:none}
+
+/* Layout */
+.wrap{max-width:1280px;margin:0 auto;padding:22px 20px 80px;display:grid;grid-template-columns:250px 1fr;gap:26px}
+nav.side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}
+nav.side h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+nav.side a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--text);padding:6px 10px;border-radius:8px;font-size:14px}
+nav.side a:hover{background:var(--blue-soft)}
+nav.side a .pc{color:var(--muted);font-size:12px}
+main{min-width:0}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}nav.side{display:none}}
+
+section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:22px}
+section.block > h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 16px}
+h3{color:var(--navy2);margin:22px 0 8px;font-size:17px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfcff}
+.tile b{display:block;color:var(--navy);margin-bottom:3px}
+.tile p{margin:0;color:var(--muted);font-size:14px}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7f9fd;color:var(--navy2);font-weight:600}
+.callout{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13.5px}
+.flow em{color:var(--muted);font-style:normal}
+
+/* People */
+.who{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 9px 2px 3px;border-radius:99px;background:#f1f4fa}
+.who i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.member-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--mc,#999)}
+.member-card .mbar{height:7px;background:#edf1f7;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.member-card .mbar i{display:block;height:100%;background:var(--mc);width:0;transition:width .35s}
+.member-card small{color:var(--muted)}
+.member-card button{margin-top:8px}
+
+/* Buttons */
+button{font:inherit}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1e40af;color:#fff}
+.btn.copied{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.sm{padding:4px 9px;font-size:12px}
+
+/* Prompts */
+.prompt{border:1px solid #1f2d4d;border-radius:12px;overflow:hidden;margin:10px 0;background:var(--code)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#16264a;color:#cfe0ff;font-size:12.5px;font-weight:600}
+.prompt pre{margin:0;padding:14px 16px;color:#e6edf9;font-size:12.8px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
+.prompt.collapsed pre{display:none}
+
+/* Phases & tasks */
+.phase{margin-bottom:26px}
+.phase-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.phase-head h2{margin:0;color:var(--navy);font-size:21px}
+.phase-head p{margin:2px 0 0;color:var(--muted);max-width:760px}
+.phase-prog{min-width:200px;font-size:12.5px;color:var(--muted)}
+.phase-prog .bar{background:#e4e9f2;height:8px}
+.task{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--mc,#999);border-radius:var(--radius);margin-bottom:12px;transition:box-shadow .2s}
+.task:target,.task.flash{box-shadow:0 0 0 3px rgba(29,78,216,.35)}
+.task > summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center}
+.task > summary::after{content:'';width:9px;height:9px;margin:0 6px 4px 4px;border-right:2.5px solid #5b6b82;border-bottom:2.5px solid #5b6b82;transform:rotate(45deg);transition:transform .2s}
+.task[open] > summary::after{transform:rotate(-135deg);margin:4px 6px 0 4px}
+.task > summary:hover::after{border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.task > summary::after{transition:none}}
+.task > summary::-webkit-details-marker{display:none}
+.tick-big{width:28px;height:28px;border-radius:50%;border:2px solid #c6d0df;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.task.done .tick-big{background:var(--ok);border-color:var(--ok)}
+.t-title{font-weight:700;color:var(--navy);font-size:15.5px}
+.task.done .t-title{color:var(--muted);text-decoration:line-through;text-decoration-color:#9fb0c7}
+.t-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:#eef2f8;color:var(--navy2)}
+.pill.ready{background:var(--ok-soft);color:var(--ok)}
+.pill.wait{background:var(--warn-soft);color:var(--warn)}
+.pill.stretch{background:#f3e8ff;color:#7e22ce}
+.pill.done{background:var(--ok);color:#fff}
+.t-right{text-align:right;font-size:12px;color:var(--muted);min-width:90px}
+.mini{height:6px;background:#edf1f7;border-radius:99px;overflow:hidden;margin-top:5px}
+.mini i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.t-body{padding:0 18px 18px 58px}
+@media (max-width:640px){.t-body{padding:0 14px 16px}}
+.t-body h5{margin:16px 0 6px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.goal{margin:2px 0 0}
+.deps a{margin-right:6px;font-size:13px;text-decoration:none;padding:1px 7px;border-radius:6px;background:#eef2f8;color:var(--navy2)}
+.deps a.ok{background:var(--ok-soft);color:var(--ok)}
+.check{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:#fcfdff}
+.check.on{background:var(--ok-soft);border-color:#bfe5cb}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--ok);cursor:pointer}
+.check label{cursor:pointer}
+.check.on label{color:#3f5f4b;text-decoration:line-through;text-decoration-color:#93c5a4}
+.check .acts{display:flex;gap:6px}
+.step-prompt{grid-column:2 / 4}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:transform .25s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media print{header.top,nav.side,.btn,.controls{display:none!important}.wrap{display:block}.task{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><div class="logo">TT</div><div><h1>TrafficTwin AI — Team Roadmap</h1><small>Finish by 20 Jan 2027 · Submission 25 Jan 2027</small></div></div>
+    <div class="overall"><div class="lbl"><span><span id="ovLabel">Overall progress</span> <span id="sync" class="sync">Saved in this browser only</span></span><span id="ovPct">0%</span></div><div class="bar"><i id="ovBar"></i></div></div>
+    <div class="controls">
+      <select id="fMember" aria-label="Show tasks for"><option value="">Everyone</option></select>
+      <select id="fPhase" aria-label="Phase"><option value="">All phases</option></select>
+      <input id="fSearch" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+      <label class="tgl"><input type="checkbox" id="fHideDone"> Hide done</label>
+      <label class="tgl"><input type="checkbox" id="fReady"> Ready only</label>
+      <button class="me" id="btnMe" type="button" hidden></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="side" id="side">
+  <h4>Start here</h4>
+  <a href="#about">1. What we are building</a>
+  <a href="#team">2. Team &amp; your progress</a>
+  <a href="#howto">3. How to use this file</a>
+  <a href="#workflow">4. Working with AI agents</a>
+  <a href="#common">5. Everyday prompts</a>
+  <a href="#rules">6. Rules &amp; glossary</a>
+  <h4>Roadmap</h4>
+  <div id="sidePhases"></div>
+</nav>
+
+<main>
+<!-- 1 ABOUT -->
+<section class="block" id="about">
+  <h2>1. What we are building</h2>
+  <p class="sub">Read this first. Five minutes here saves hours later.</p>
+  <p><b>TrafficTwin AI</b> is a web application that helps a traffic planner understand traffic and test ideas safely on a computer before changing a real road. It is our Applied Machine Learning group project. It must be a <b>working product</b> with <b>real, honestly evaluated machine learning</b>.</p>
+  <h3>The product does three separate jobs</h3>
+  <div class="grid g3">
+    <div class="tile"><b><span class="num">1</span>Observe</b><p>Measure what happened, from road video we film ourselves, taxi GPS trips (Porto) and freeway sensors (California Bay Area).</p></div>
+    <div class="tile"><b><span class="num">2</span>Forecast</b><p>Predict speed or flow at a sensor 15, 30 and 60 minutes ahead, using historical data replayed in the app.</p></div>
+    <div class="tile"><b><span class="num">3</span>What-if</b><p>Close a road in the SUMO traffic simulator, or ask a trained ML “surrogate” for an instant estimate, then compare normal vs closed.</p></div>
+  </div>
+  <div class="callout">A forecast never claims to know what a road closure would cause. Data from different places (USA, Portugal, Sri Lanka) is <b>never mixed</b>. Every number on screen is labelled <code>observed</code>, <code>simulated</code>, <code>ml_estimate</code>, <code>forecast_replay</code> or <code>synthetic</code>.</div>
+  <h3>The eight modules</h3>
+  <table>
+    <tr><th>Module</th><th>What it does</th><th>Owner</th></tr>
+    <tr><td>SUMO simulation</td><td>Small six-node test network plus a real OpenStreetMap corridor; runs normal and road-closure scenarios.</td><td data-who="Lasal"></td></tr>
+    <tr><td>ML surrogate (RQ1)</td><td>Regression models trained on simulation runs that give instant scenario estimates.</td><td data-who="Lasal"></td></tr>
+    <tr><td>Speed forecasting (RQ2)</td><td>15/30/60-minute speed forecasts on PEMS-BAY freeway sensors.</td><td data-who="Yasith"></td></tr>
+    <tr><td>Flow forecasting &amp; calibration (RQ5)</td><td>Flow forecasts on LargeST data, and tuning SUMO so it matches real counts.</td><td data-who="Hesara"></td></tr>
+    <tr><td>CCTV counting (RQ3)</td><td>Counts vehicles per direction in our own road video with RF-DETR + ByteTrack.</td><td data-who="Gayashan"></td></tr>
+    <tr><td>GPS (RQ6)</td><td>Cleans Porto taxi trips, shows speeds on a map and predicts trip time.</td><td data-who="Pasindu"></td></tr>
+    <tr><td>Backend</td><td>FastAPI server, background jobs, SQLite, CI, Docker.</td><td data-who="Hesara"></td></tr>
+    <tr><td>Frontend</td><td>Next.js web app: shell, maps, charts, shared pages, end-to-end tests.</td><td data-who="Pasindu"></td></tr>
+  </table>
+  <h3>Where everything lives</h3>
+  <div class="grid g2">
+    <div class="tile"><b>Jira — the official task list</b><p>Project <b>TA</b>. Every card below links to its Jira issue. Move your issue to <i>In Progress</i> when you start and <i>Done</i> when its “Done when” list is met. <a href="https://gayashanindrasankha.atlassian.net/jira/software/projects/TA" target="_blank" rel="noopener">Open the Jira board ↗</a></p></div>
+    <div class="tile"><b>GitHub — the code</b><p><a href="https://github.com/gayashan-indrasankha/TrafficTwin-AI" target="_blank" rel="noopener">gayashan-indrasankha/TrafficTwin-AI ↗</a>. Read <code>PROJECT_CONTEXT.md</code>, <code>docs/requirements/PRD.md</code>, <code>docs/architecture/ARCHITECTURE.md</code> and <code>docs/planning/IMPLEMENTATION_PLAN.md</code>.</p></div>
+  </div>
+</section>
+
+<!-- 2 TEAM -->
+<section class="block" id="team">
+  <h2>2. Team &amp; your progress</h2>
+  <p class="sub">Pick your name to see only your tasks. Progress is saved in your own browser.</p>
+  <div class="grid g3" id="memberCards"></div>
+</section>
+
+<!-- 3 HOW TO USE -->
+<section class="block" id="howto">
+  <h2>3. How to use this file</h2>
+  <div class="grid g2">
+    <div class="tile"><b><span class="num">1</span>Choose your name</b><p>Use the <i>Everyone</i> menu at the top (or a card above). Tick <i>Ready only</i> to see tasks whose dependencies are finished.</p></div>
+    <div class="tile"><b><span class="num">2</span>Open a task card</b><p>Each card has the goal, what it waits on, a full agent prompt, every step with its own prompt, and a “Done when” checklist.</p></div>
+    <div class="tile"><b><span class="num">3</span>Copy a prompt into your agent</b><p>Codex or Claude Code. Start with the <a href="#common">session primer</a>, then the task prompt, then step prompts one by one.</p></div>
+    <div class="tile"><b><span class="num">4</span>Tick as you finish</b><p>Tick each step and each “Done when” item. A task turns green when everything is ticked. Then update Jira.</p></div>
+  </div>
+    <div class="flow">
+    <button class="btn" id="btnExport">⬇ Export my progress</button>
+    <label class="btn" for="fileImport" id="lblImport">⬆ Import progress</label><input type="file" id="fileImport" accept="application/json" hidden>
+    <button class="btn" id="btnExpand">Expand all</button>
+    <button class="btn" id="btnCollapse">Collapse all</button>
+    <button class="btn" id="btnReset">Reset my ticks</button>
+  </div>
+</section>
+
+<!-- 4 WORKFLOW -->
+<section class="block" id="workflow">
+  <h2>4. Working with AI agents (Codex &amp; Claude Code)</h2>
+  <p class="sub">Lasal, Yasith, Hesara and Pasindu use <b>Codex</b>. Gayashan uses <b>Claude Code</b>. Every prompt in this file works in both.</p>
+  <h3>The loop for every task</h3>
+  <div class="flow">
+    <span>① Pick a <b>Ready</b> task in Jira → <em>In Progress</em></span><em>→</em>
+    <span>② New branch from <code>main</code></span><em>→</em>
+    <span>③ Paste <b>session primer</b></span><em>→</em>
+    <span>④ Paste <b>task prompt</b>; agent proposes a plan</span><em>→</em>
+    <span>⑤ Approve plan; run <b>step prompts</b> one by one</span><em>→</em>
+    <span>⑥ Run tests yourself; read the code</span><em>→</em>
+    <span>⑦ Pull request; one teammate reviews</span><em>→</em>
+    <span>⑧ Merge; Jira <em>Done</em>; tick here</span>
+  </div>
+  <div class="grid g2">
+    <div class="tile"><b>You stay in charge</b><p>The agent writes; you decide. Read every change, run the tests yourself and make sure you can explain the code at the viva. Never merge something you don't understand.</p></div>
+    <div class="tile"><b>Small steps beat big prompts</b><p>Use the step prompts. One step = one focused change you can check. If the agent drifts, stop it and paste the step prompt again.</p></div>
+    <div class="tile"><b>Shared rules file</b><p>After task TT-010, the repo has <code>AGENTS.md</code> (rules for every agent; Codex reads it) and <code>CLAUDE.md</code> (points Claude Code to the same rules). Until then the session primer carries the rules.</p></div>
+    <div class="tile"><b>Honesty is graded</b><p>Agents can invent numbers or claim tests passed. Always ask for the exact command and its output. Log AI help in <code>docs/AI_USE.md</code>. No AI co-author lines in commits.</p></div>
+  </div>
+  <h3>Branches, commits and reviews</h3>
+  <table>
+    <tr><th>Item</th><th>Convention</th></tr>
+    <tr><td>Branch</td><td><code>tt-010-repo-setup</code> (task ID + short name), cut from the latest <code>main</code></td></tr>
+    <tr><td>Commit message</td><td><code>TT-010: add AGENTS.md and CI skeleton</code></td></tr>
+    <tr><td>Pull request</td><td>Title starts with the task ID and Jira key; body lists changes, tests run with output, and evidence for each “Done when” item</td></tr>
+    <tr><td>Review</td><td>One teammate approves; CI must be green. ML peer reviews: Gayashan→Lasal, Lasal→Pasindu, Pasindu→Gayashan, Yasith↔Hesara</td></tr>
+    <tr><td>Stuck for a day</td><td>Comment on the Jira issue and tell the team</td></tr>
+  </table>
+</section>
+
+<!-- 5 COMMON PROMPTS -->
+<section class="block" id="common">
+  <h2>5. Everyday prompts</h2>
+  <p class="sub">Use these with any task. The task-specific prompts are in each roadmap card below.</p>
+  <div id="commonPrompts"></div>
+</section>
+
+<!-- 6 RULES -->
+<section class="block" id="rules">
+  <h2>6. Project rules &amp; glossary</h2>
+  <div class="grid g2">
+    <div class="tile"><b>Never fake anything</b><p>No invented results, tests, data, screenshots or approvals. If something could not run, say so.</p></div>
+    <div class="tile"><b>Keep data out of Git</b><p>Raw data stays outside the repo (path in <code>TT_DATA_DIR</code>). Commit only small fixtures and manifests. No secrets, faces, plates or raw GPS trips.</p></div>
+    <div class="tile"><b>Respect the contracts</b><p>Data shapes live in <code>contracts/</code>. Changing one needs its owner's review.</p></div>
+    <div class="tile"><b>Fair ML evaluation</b><p>Tune on validation only; test once. Always compare with a simple baseline. Report bad results too.</p></div>
+    <div class="tile"><b>Licences</b><p>Our code is Apache-2.0. No AGPL libraries (so no Ultralytics; we use RF-DETR without <code>[plus]</code>).</p></div>
+    <div class="tile"><b>Labels on every number</b><p>observed · simulated · ml_estimate · forecast_replay · synthetic</p></div>
+  </div>
+  <h3>Glossary</h3>
+  <table id="glossary"></table>
+</section>
+
+<!-- ROADMAP -->
+<div id="roadmap"></div>
+<p class="foot">Generated from <code>docs/planning/backlog.json</code>. To update, edit the JSON and run <code>python docs/planning/build_roadmap.py</code>.</p>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="joinModal" hidden><form id="joinForm" autocomplete="off">
+  <h3>Join the team tracker</h3>
+  <p>Ticks are shared live with the whole team. Choose your name and enter the team passcode Gayashan gave you. You only do this once on each device.</p>
+  <label for="joinName">Your name</label><select id="joinName" required></select>
+  <label for="joinCode">Team passcode</label><input id="joinCode" type="password" required>
+  <div class="err" id="joinErr"></div>
+  <div class="row"><button class="btn" type="button" id="joinCancel">Just view</button><button class="btn primary" type="submit">Join</button></div>
+</form></div>
+
+<script type="application/json" id="backlog">/*__BACKLOG__*/</script>
+<script type="application/json" id="cfg">/*__CONFIG__*/</script>
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById('backlog').textContent);
+const REPO = 'https://github.com/gayashan-indrasankha/TrafficTwin-AI';
+const JIRA = 'https://gayashanindrasankha.atlassian.net/browse/';
+const MEMBERS = ['Gayashan','Lasal','Yasith','Hesara','Pasindu'];
+const TOOL = {Gayashan:'Claude Code', Lasal:'Codex', Yasith:'Codex', Hesara:'Codex', Pasindu:'Codex'};
+const ROLE = {Gayashan:'CCTV vision · coordination & integration', Lasal:'Simulation & surrogate ML', Yasith:'Speed forecasting · evaluation', Hesara:'Sensors, flow, calibration · backend', Pasindu:'GPS ML · frontend'};
+const PHASE_INFO = {
+  1:'Make the decisions and get the data that everything else depends on. Mostly not coding: permissions, downloads, choices.',
+  2:'Build the shared base: repository rules, data contracts, backend, frontend shell, CI and the shared evaluation code. Nobody builds modules before this.',
+  3:'Prepare each dataset, explore it, and score simple baselines. Build the simulation runner and the vehicle counter.',
+  4:'Train and tune the real models, build each module\'s API and page, and prove the first full path from the UI to a SUMO job.',
+  5:'Evaluate every model once on test data, write model cards, finish shared pages and end-to-end tests, deploy with Docker.',
+  6:'Check every claim against evidence, write the report, make slides and tag the v1.0.0 release — all by 20 January.'
+};
+const COORD = new Set(['TT-001','TT-002','TT-003','TT-004','TT-006','TT-007','TT-051','TT-095','TT-096','TT-097','TT-098','TT-099']);
+const GLOSSARY = [
+ ['SUMO','Open-source traffic simulator. We run it headless (no window) from Python.'],
+ ['Six-node benchmark','Our tiny test network S→A→B→T with a detour A→C→D→B. Closing A→B forces the detour.'],
+ ['Surrogate model','An ML model trained on simulation results so it can estimate outcomes in milliseconds instead of running SUMO.'],
+ ['OSM corridor','A small real road area imported from OpenStreetMap into SUMO, where users can close real roads.'],
+ ['PEMS-BAY','Public dataset of freeway speeds from 325 Bay Area sensors, every 5 minutes.'],
+ ['LargeST','Public historical dataset of freeway flow (vehicle counts) from California sensors; replaces our stopped live collector.'],
+ ['Calibration','Tuning simulation settings (e.g. demand) so simulated counts match real counts, then testing on held-out days.'],
+ ['GEH','A standard traffic statistic comparing simulated and observed hourly flows; lower is better.'],
+ ['RF-DETR / ByteTrack','A vehicle detector (Apache-2.0) and a tracker that follows each vehicle across frames so we count it once.'],
+ ['Porto taxi data','Public GPS trips of taxis in Porto, Portugal; a point every 15 seconds.'],
+ ['Baseline','A simple method (e.g. “same as last value”) every ML model must be compared against.'],
+ ['Train / validation / test','Train fits the model, validation tunes it, test is used once at the end for the final honest score.'],
+ ['Leakage','When future or test information sneaks into training, making results look better than they are. Must be prevented.'],
+ ['MAE / RMSE / R²','Error metrics: average absolute error, root-mean-square error (punishes big errors), and share of variance explained.'],
+ ['Manifest','A small JSON file describing a dataset: source, licence, period, units, splits, checksum.'],
+ ['EvaluationArtifact','A JSON file with an experiment\'s metrics and baselines; the Model Evaluation page reads these.'],
+ ['Contract','A JSON Schema in contracts/ that fixes the shape of data passed between modules.'],
+ ['Model card','A short document describing a model: data, method, results, limits.']
+];
+
+/* ---------- state ---------- */
+const KEY='tt-roadmap-progress-v1', PREF='tt-roadmap-prefs-v1';
+let S = {}; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+let P = {}; try{P=JSON.parse(localStorage.getItem(PREF)||'{}')}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const savePrefs=()=>{try{localStorage.setItem(PREF,JSON.stringify(P))}catch(e){}};
+const byId = Object.fromEntries(DATA.tasks.map(t=>[t.id,t]));
+const epicOf = Object.fromEntries(DATA.epics.map(e=>[e.key,e]));
+const items = t => [...t.steps.map((_,i)=>t.id+':s'+i), ...t.done.map((_,i)=>t.id+':d'+i)];
+const doneCount = t => items(t).filter(k=>S[k]).length;
+const isDone = t => doneCount(t)===items(t).length;
+const isReady = t => t.deps.every(d=>byId[d] && isDone(byId[d]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').split('-').slice(0,4).join('-');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const initials = n => n[0];
+const who = n => `<span class="who" style="--mc:var(--c-${n})"><i style="background:var(--c-${n})">${initials(n)}</i>${n}</span>`;
+
+/* ---------- prompts ---------- */
+const PRIMER =
+`You are my AI coding agent for TrafficTwin AI, a university Applied Machine Learning group project (5 members; everything must be finished by 20 Jan 2027).
+
+What the product is: a web app that (1) shows recorded traffic from road video, taxi GPS and freeway sensors, (2) forecasts speed and flow 15/30/60 minutes ahead, and (3) tests road closures with the SUMO simulator and a trained ML surrogate model.
+Stack: Next.js + TypeScript (frontend), Python 3.11 + FastAPI + SQLite (backend), scikit-learn, SUMO, RF-DETR + supervision (CV), Docker Compose, GitHub Actions.
+Repository: ${REPO}
+
+Before doing anything, read these files if they exist: AGENTS.md, PROJECT_CONTEXT.md, docs/requirements/PRD.md, docs/architecture/ARCHITECTURE.md, docs/planning/IMPLEMENTATION_PLAN.md.
+
+Rules you must always follow:
+1. Never invent results, metrics, test runs, datasets, screenshots or approvals. If you could not run something, say "not run" and why.
+2. Every number shown to users carries a label: observed / simulated / ml_estimate / forecast_replay / synthetic. Never mix data from different places (USA, Portugal, Sri Lanka) as if it were one network.
+3. Raw data stays outside the repo (path from TT_DATA_DIR in .env). Never commit secrets, large raw datasets, faces, number plates or raw GPS trajectories.
+4. Follow the JSON Schemas in contracts/. Do not change a contract without asking me first.
+5. No AGPL dependencies (for example, no Ultralytics). Pin the version of anything you add and tell me why it is needed.
+6. ML work: tune on validation only, evaluate on test once, always compare with the baseline, report weak results honestly, and prevent leakage.
+7. Work in small steps on the current task branch. No unrelated refactors. No AI co-author or "generated by" lines in commits.
+8. Write real tests, run them, and show me the exact commands and their output.
+
+When you have read the files, reply "Ready" and summarise the project in 3 lines. Then wait for my task.`;
+
+const COMMON = [
+ {t:'Session primer — paste at the start of every new agent session', p:PRIMER, open:true},
+ {t:'Explain it to me (for learning and the viva)', p:
+`Explain the changes on this branch so I can understand and defend them at the viva.
+1. In plain language: what problem does this code solve and how does it fit TrafficTwin AI?
+2. Walk through each changed file: what each important function or class does and why.
+3. For any ML part: the data, the split, the baseline, the model, the metric, and possible sources of leakage.
+4. List 5 questions an examiner might ask about this work, with short correct answers.
+Do not change any code.`},
+ {t:'Review a teammate\'s pull request', p:
+`Review pull request <PR URL or number> in the TrafficTwin AI repository. Read AGENTS.md, the linked task section in docs/planning/IMPLEMENTATION_PLAN.md and the relevant contracts first.
+Check:
+1. Does it meet every "Done when" item of its task? Quote the evidence or say what is missing.
+2. Correctness bugs, edge cases, error handling and security (subprocess calls, uploads, paths, secrets).
+3. Contract compliance (contracts/) and correct data labels.
+4. Tests: are they real and meaningful? Run them and show the output.
+5. ML honesty: leakage, test data used for tuning, missing baselines, invented numbers.
+Give findings as a numbered list, most serious first, each with file:line and a suggested fix. Do not push changes. End with: approve / approve with small fixes / request changes.`},
+ {t:'Write the pull request description', p:
+`Write a pull request description for the current branch.
+Format:
+## Task
+<task ID> (Jira <key>): <title>
+## What changed
+- bullet per meaningful change, with file paths
+## How it was tested
+- exact commands and a short summary of their real output (say "not run" where true)
+## Done when — evidence
+- each "Done when" item from the task, with the evidence (file, output, screenshot path) or "not met yet"
+## Notes / limitations
+Do not add any AI attribution line.`},
+ {t:'Fix failing tests or CI', p:
+`The tests (or the CI run) are failing on this branch. Here is the output:
+<paste the failing output>
+1. Explain the root cause in two or three sentences.
+2. Fix the cause, not the symptom. Do not delete, skip or weaken tests to make them pass unless I agree.
+3. Re-run the affected tests and show the output.
+4. List the files you changed.`},
+ {t:'I\'m stuck / something is not working', p:
+`I'm stuck on task <task ID>. What I tried: <short description>. What happens: <error message or behaviour>.
+1. Ask me for anything you need to see (files, versions, full error) before guessing.
+2. Give the two or three most likely causes, and how to check each one.
+3. Propose the smallest fix and wait for my OK before changing code.`},
+ {t:'Add an AI-use log entry', p:
+`Add an entry to docs/AI_USE.md for the work on this branch, following the format already in that file.
+Include: date, member, tool (Codex or Claude Code), task ID, what the AI helped with, what I checked or changed myself, and how the result was verified (tests, review). Keep it factual and short. Show me the entry before saving.`},
+ {t:'Before you mark a task Done', p:
+`Check whether task <task ID> is really done.
+Go through each "Done when" item in its section of docs/planning/IMPLEMENTATION_PLAN.md and for each one say: met / not met, with the exact evidence (file path, test output, artifact, PR). Run the tests again and show the output. List anything still missing. Do not change code.`}
+];
+
+function taskPrompt(t){
+  const e = epicOf[t.epic];
+  const deps = t.deps.length ? t.deps.map(d=>`${d} (${byId[d].title})`).join('; ') : 'nothing';
+  const steps = t.steps.map((s,i)=>`${i+1}. ${s}`).join('\n');
+  const done = t.done.map(s=>`- ${s}`).join('\n');
+  if (COORD.has(t.id)) return (
+`Task ${t.id} (Jira ${t.jira}): ${t.title}
+Project: TrafficTwin AI. Area: ${e.name}. Owner: ${t.owner}. Phase ${t.phase}: ${DATA.phases[t.phase]}.
+This is mainly a coordination, data or writing task, not a coding task.
+
+Read first: PROJECT_CONTEXT.md, AGENTS.md (if present) and the ${t.id} section of docs/planning/IMPLEMENTATION_PLAN.md.
+
+Goal: ${t.goal}
+Depends on: ${deps}
+
+Steps:
+${steps}
+
+Done when:
+${done}
+
+How to help me:
+- For each step, tell me exactly what I (a human) must do, in order.
+- Draft everything that can be written: messages to the team, checklists, protocols, document sections and file content.
+- Only create or edit repository files that the steps mention, and show me each change before committing.
+- Do not invent facts (rules, data, approvals, results). Mark anything uncertain as "TO CONFIRM".
+Start with a short plan for all steps, then wait for my OK.`);
+  return (
+`Task ${t.id} (Jira ${t.jira}): ${t.title}
+Project: TrafficTwin AI. Area: ${e.name}. Owner: ${t.owner}. Phase ${t.phase}: ${DATA.phases[t.phase]}. Requirement: ${t.req}.
+
+Read first: AGENTS.md (if present), PROJECT_CONTEXT.md, docs/architecture/ARCHITECTURE.md, the relevant files in contracts/, and the ${t.id} section of docs/planning/IMPLEMENTATION_PLAN.md.
+
+Goal: ${t.goal}
+Depends on: ${deps}. Check these are merged into main; if something you need is missing, stop and tell me.
+
+Steps:
+${steps}
+
+Done when:
+${done}
+
+Working rules:
+- Work on branch ${t.id.toLowerCase()}-${slug(t.title)}, cut from the latest main.
+- Only change what this task needs; follow the contracts and the folder layout in ARCHITECTURE.md.
+- Write real tests for the important behaviour, run them and show the exact commands and output.
+- Never invent results or metrics. Raw data stays outside the repo. No AGPL dependencies; pin new versions.
+- No AI co-author lines in commits.
+
+First reply with a plan only: the files you will create or change, your approach for each step, how you will test it, and any questions. Wait for my OK before writing code.
+When everything is finished, report: files changed, test commands with output, evidence for each "Done when" item, and anything not done or blocked.`);
+}
+function stepPrompt(t,i){
+  const n=t.steps.length;
+  if (COORD.has(t.id)) return (
+`Task ${t.id} (Jira ${t.jira}): ${t.title}. Goal: ${t.goal}
+Help me with step ${i+1} of ${n} only:
+${t.steps[i]}
+
+Tell me exactly what to do, draft any text or file content this step needs, and list what I should check before I tick it off. Mark anything uncertain as "TO CONFIRM". Do not start the next step.`);
+  return (
+`Continue task ${t.id} (Jira ${t.jira}): ${t.title}. Goal: ${t.goal}
+Do step ${i+1} of ${n} only:
+${t.steps[i]}
+
+Earlier steps are already on this branch; read the current code before changing anything. Keep the change small and focused on this step, and follow the contracts and AGENTS.md.
+When finished: run the relevant tests, show the commands and output, list the files you changed, and tell me if anything blocks this step. Do not start step ${Math.min(i+2,n)}${i+1<n?'':' (this is the last step: instead, check every "Done when" item and report evidence for each)'}.`);
+}
+
+/* ---------- render ---------- */
+const $ = s=>document.querySelector(s);
+function promptBox(title, text, id, collapsed){
+  return `<div class="prompt${collapsed?' collapsed':''}" data-pid="${id}"><div class="prompt-head"><span>${esc(title)}</span><span style="display:flex;gap:6px">${collapsed?'<button class="btn sm" data-toggle>Show</button>':''}<button class="btn sm primary" data-copy="${id}">Copy</button></span></div><pre>${esc(text)}</pre></div>`;
+}
+const PROMPTS = {};
+function reg(id,text){PROMPTS[id]=text;return id}
+
+function renderStatic(){
+  document.querySelectorAll('[data-who]').forEach(td=>td.innerHTML=who(td.dataset.who));
+  $('#glossary').innerHTML = '<tr><th style="width:190px">Term</th><th>Meaning</th></tr>'+GLOSSARY.map(([a,b])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('');
+  $('#commonPrompts').innerHTML = COMMON.map((c,i)=>promptBox(c.t, c.p, reg('common'+i,c.p), !c.open)).join('');
+  const fm=$('#fMember'); MEMBERS.forEach(m=>fm.insertAdjacentHTML('beforeend',`<option>${m}</option>`));
+  const fp=$('#fPhase'); Object.entries(DATA.phases).forEach(([k,v])=>fp.insertAdjacentHTML('beforeend',`<option value="${k}">Phase ${k}: ${esc(v)}</option>`));
+  fm.value=P.member||''; fp.value=P.phase||''; $('#fHideDone').checked=!!P.hideDone; $('#fReady').checked=!!P.ready;
+}
+
+function renderRoadmap(){
+  const m=$('#fMember').value, ph=$('#fPhase').value, q=$('#fSearch').value.trim().toLowerCase(), hide=$('#fHideDone').checked, ready=$('#fReady').checked;
+  const open = new Set([...document.querySelectorAll('details.task[open]')].map(d=>d.id));
+  let html='';
+  Object.entries(DATA.phases).forEach(([k,name])=>{
+    if (ph && ph!==k) return;
+    const tasks = DATA.tasks.filter(t=>String(t.phase)===k).sort((a,b)=>a.id.localeCompare(b.id));
+    const shown = tasks.filter(t=>(!m||t.owner===m) && (!q || (t.id+' '+t.jira+' '+t.title+' '+t.goal+' '+t.owner+' '+t.steps.join(' ')).toLowerCase().includes(q)) && !(hide&&isDone(t)) && !(ready&&(!isReady(t)||isDone(t))));
+    html += `<section class="phase" id="phase-${k}"><div class="phase-head"><div><h2>Phase ${k} — ${esc(name)}</h2><p>${esc(PHASE_INFO[k])}</p></div><div class="phase-prog" data-phase="${k}"></div></div>`;
+    if(!shown.length) html += `<div class="empty">No tasks match the current filters in this phase.</div>`;
+    shown.forEach(t=>html+=taskCard(t, open.has(t.id)));
+    html += `</section>`;
+  });
+  $('#roadmap').innerHTML=html;
+  refreshProgress();
+}
+
+function taskCard(t, isOpen){
+  const e=epicOf[t.epic], total=items(t).length, d=doneCount(t), dn=d===total, rd=isReady(t);
+  const status = dn?'<span class="pill done">Done</span>': rd?'<span class="pill ready">Ready to start</span>':'<span class="pill wait">Waiting on dependencies</span>';
+  const deps = t.deps.length? t.deps.map(x=>`<a href="#${x}" class="${isDone(byId[x])?'ok':''}" title="${esc(byId[x].title)}">${isDone(byId[x])?'✓ ':''}${x}</a>`).join('') : '<span style="color:var(--muted)">Nothing — can start now</span>';
+  const tp = reg(t.id+':task', taskPrompt(t));
+  const steps = t.steps.map((s,i)=>{const k=t.id+':s'+i, sp=reg(k+':p',stepPrompt(t,i)); return `<div class="check${S[k]?' on':''}"><input type="checkbox" id="${k}" data-k="${k}"${S[k]?' checked':''}><label for="${k}"><b>Step ${i+1}.</b> ${esc(s)}${byLine(k)}</label><div class="acts"><button class="btn sm" data-view="${sp}">View</button><button class="btn sm primary" data-copy="${sp}">Copy prompt</button></div><div class="step-prompt" hidden data-vbox="${sp}">${promptBox('Prompt — step '+(i+1), PROMPTS[sp], sp+'x', false)}</div></div>`}).join('');
+  const done = t.done.map((s,i)=>{const k=t.id+':d'+i; return `<div class="check${S[k]?' on':''}"><input type="checkbox" id="${k}" data-k="${k}"${S[k]?' checked':''}><label for="${k}">${esc(s)}${byLine(k)}</label><span></span></div>`}).join('');
+  return `<details class="task${dn?' done':''}" id="${t.id}" style="--mc:var(--c-${t.owner})"${isOpen?' open':''}>
+<summary><div class="tick-big">${dn?'✓':''}</div>
+<div><div class="t-title">${t.id} · ${esc(t.title)}</div>
+<div class="t-meta">${who(t.owner)}<span>${TOOL[t.owner]}</span><span>≈ ${t.est_h} h</span><a href="${JIRA}${t.jira}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Jira ${t.jira} ↗</a><span>${esc(e.name)}</span>${t.pri==='C'?'<span class="pill stretch">Stretch — only after your must-do tasks</span>':''}${status}</div></div>
+<div class="t-right">${d}/${total} ticked<div class="mini"><i style="width:${total?d/total*100:0}%"></i></div></div></summary>
+<div class="t-body">
+<h5>Goal</h5><p class="goal">${esc(t.goal)}</p>
+<h5>Waits on</h5><div class="deps">${deps}</div>
+<h5>Full task prompt — start here</h5>${promptBox(COORD.has(t.id)?'Task prompt (coordination task)':'Task prompt (plan first, then build)', PROMPTS[tp], tp, false)}
+<h5>Steps (subtasks) — tick each when finished</h5>${steps}
+<h5>Done when — tick when the evidence exists</h5>${done}
+<div class="flow" style="margin-top:12px"><a class="btn" href="${JIRA}${t.jira}" target="_blank" rel="noopener">Open ${t.jira} in Jira ↗</a><span style="color:var(--muted);font-size:13px">Requirement: ${esc(t.req)}</span></div>
+</div></details>`;
+}
+
+const BY={};
+function byLine(k){return S[k]&&BY[k]?`<small class="by">✓ ${esc(BY[k])}</small>`:''}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function refreshProgress(){
+  const all=DATA.tasks; let tot=0,dn=0; all.forEach(t=>{tot+=items(t).length; dn+=doneCount(t)});
+  const m=$('#fMember').value;
+  const mine = m? all.filter(t=>t.owner===m):all; let mt=0,md=0; mine.forEach(t=>{mt+=items(t).length; md+=doneCount(t)});
+  const p = pct(md,mt);
+  $('#ovLabel').textContent = (m? m+"'s progress":'Overall progress') + ` · ${mine.filter(isDone).length}/${mine.length} tasks`;
+  $('#ovPct').textContent=p+'%'; $('#ovBar').style.width=p+'%';
+  // members
+  $('#memberCards').innerHTML = MEMBERS.map(n=>{const ts=all.filter(t=>t.owner===n); let a=0,b=0; ts.forEach(t=>{a+=doneCount(t);b+=items(t).length}); const h=ts.filter(t=>t.pri!=='C').reduce((s,t)=>s+t.est_h,0); const next=ts.filter(t=>!isDone(t)&&isReady(t)).sort((x,y)=>x.phase-y.phase||x.id.localeCompare(y.id))[0];
+    return `<div class="member-card" style="--mc:var(--c-${n})">${who(n)} <small>· ${TOOL[n]}</small><div style="margin-top:6px;font-size:13.5px">${ROLE[n]}</div><div class="mbar"><i style="width:${pct(a,b)}%"></i></div><small>${pct(a,b)}% · ${ts.filter(isDone).length}/${ts.length} tasks · ≈${h} h core</small><div style="font-size:13px;margin-top:6px">Next ready: ${next?`<a href="#${next.id}" data-jump="${next.id}">${next.id} ${esc(next.title)}</a>`:'<span style="color:var(--muted)">waiting on others</span>'}</div><button class="btn sm" data-member="${n}">Show only ${n}'s tasks</button></div>`}).join('');
+  // phases
+  let side='';
+  Object.entries(DATA.phases).forEach(([k,name])=>{const ts=(m?mine:all).filter(t=>String(t.phase)===k); let a=0,b=0; ts.forEach(t=>{a+=doneCount(t);b+=items(t).length});
+    side+=`<a href="#phase-${k}"><span>${k}. ${esc(name)}</span><span class="pc">${pct(a,b)}%</span></a>`;
+    const el=document.querySelector(`.phase-prog[data-phase="${k}"]`); if(el) el.innerHTML=`<div style="display:flex;justify-content:space-between"><span>${ts.filter(isDone).length}/${ts.length} tasks${m?' ('+m+')':''}</span><b>${pct(a,b)}%</b></div><div class="bar"><i style="width:${pct(a,b)}%"></i></div>`;});
+  $('#sidePhases').innerHTML=side;
+}
+
+/* ---------- events ---------- */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1600)}
+async function copy(text,btn){
+  let ok=false;
+  try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true} }catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+  if(btn){const o=btn.textContent;btn.textContent=ok?'Copied ✓':'Copy failed';btn.classList.add('copied');setTimeout(()=>{btn.textContent=o;btn.classList.remove('copied')},1400)}
+  toast(ok?'Prompt copied — paste it into Codex or Claude Code':'Could not copy. Select the text and press Ctrl+C.');
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]'); if(c){e.preventDefault();e.stopPropagation();const id=c.dataset.copy.replace(/x$/,'');copy(PROMPTS[id],c);return}
+  const v=e.target.closest('[data-view]'); if(v){e.preventDefault();const box=document.querySelector(`[data-vbox="${v.dataset.view}"]`);box.hidden=!box.hidden;v.textContent=box.hidden?'View':'Hide';return}
+  const tg=e.target.closest('[data-toggle]'); if(tg){e.preventDefault();const p=tg.closest('.prompt');p.classList.toggle('collapsed');tg.textContent=p.classList.contains('collapsed')?'Show':'Hide';return}
+  const mb=e.target.closest('[data-member]'); if(mb){$('#fMember').value=mb.dataset.member;onFilter();document.getElementById('roadmap').scrollIntoView();return}
+  const j=e.target.closest('[data-jump]'); if(j){openTask(j.dataset.jump)}
+  const a=e.target.closest('.deps a'); if(a){e.preventDefault();openTask(a.getAttribute('href').slice(1))}
+});
+function openTask(id){
+  let el=document.getElementById(id);
+  if(!el){$('#fMember').value='';$('#fPhase').value='';$('#fSearch').value='';$('#fHideDone').checked=false;$('#fReady').checked=false;onFilter();el=document.getElementById(id)}
+  if(!el)return; el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1500); history.replaceState(null,'','#'+id);
+}
+document.addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k; if(!k)return;
+  const on=e.target.checked, prev=S[k];
+  if(on)S[k]=Date.now(); else delete S[k];
+  const id=k.split(':')[0]; const t=byId[id];
+  const revert=msg=>{ if(prev)S[k]=prev; else delete S[k]; patchTasks([id]); if(msg)toast(msg); };
+  if(SB){ if(!ME){ revert(); askJoin(); return; } if(on)BY[k]=ME.name; SB.rpc('set_tick',{p_key:k,p_done:on,p_by:ME.name,p_code:ME.code}).then(({error})=>{ if(error){ if(/passcode/i.test(error.message||'')){ forget(); revert('Passcode not accepted. Please join again.'); askJoin(); } else revert('Could not save that tick. Check your connection and try again.'); } }); }
+  else if(DB){ DB.doc('ticks/'+k).set({on, at:Date.now()}).catch(err=>revert(err&&err.code==='invalid_argument'?'You can view but not change ticks. Ask Gayashan for edit access.':'Could not save that tick. Try again.')); }
+  else save();
+  patchTasks([id]);
+  if(on&&isDone(t)) toast(`${id} complete 🎉 — move ${t.jira} to Done in Jira`);
+});
+function patchTasks(ids){
+  const set=new Set(ids); ids.forEach(id=>DATA.tasks.filter(x=>x.deps.includes(id)).forEach(x=>set.add(x.id)));
+  set.forEach(id=>{const c=document.getElementById(id); if(!c)return; const f=document.activeElement&&c.contains(document.activeElement)?document.activeElement.id:null; const tt=document.createElement('div'); tt.innerHTML=taskCard(byId[id],c.open); c.replaceWith(tt.firstElementChild); if(f){const n=document.getElementById(f); if(n)n.focus({preventScroll:true})}});
+  refreshProgress();
+}
+function onFilter(){P={member:$('#fMember').value,phase:$('#fPhase').value,hideDone:$('#fHideDone').checked,ready:$('#fReady').checked};savePrefs();renderRoadmap()}
+['#fMember','#fPhase','#fHideDone','#fReady'].forEach(s=>$(s).addEventListener('change',onFilter));
+$('#fSearch').addEventListener('input',()=>{clearTimeout(onFilter.h);onFilter.h=setTimeout(renderRoadmap,150)});
+$('#btnExpand').onclick=()=>document.querySelectorAll('details.task').forEach(d=>d.open=true);
+$('#btnCollapse').onclick=()=>document.querySelectorAll('details.task').forEach(d=>d.open=false);
+$('#btnReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Click again to clear all ticks';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset my ticks'},4000);return}delete b.dataset.arm;b.textContent='Reset my ticks';if(DB||SB){toast('Shared ticks cannot be reset from here');return}S={};save();renderRoadmap();toast('Ticks cleared')};
+$('#btnExport').onclick=e=>{const txt=JSON.stringify({app:'traffictwin-roadmap',version:1,exported:new Date().toISOString(),progress:S},null,1);try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='traffictwin-progress.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(err){}copy(txt,e.currentTarget).then(()=>toast('Progress downloaded (and copied). To restore, use Import, or paste into a .json file first.'))};
+$('#fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;if(DB||SB){toast('Import works only in the offline file');e.target.value='';return}f.text().then(txt=>{try{const j=JSON.parse(txt);if(!j||typeof j.progress!=='object')throw 0;const valid=new Set(DATA.tasks.flatMap(items));let n=0;Object.keys(j.progress).forEach(k=>{if(valid.has(k)){S[k]=j.progress[k];n++}});save();renderRoadmap();toast(`Imported ${n} ticks`)}catch(err){toast('That file is not a TrafficTwin progress export')}});e.target.value=''};
+
+let DB=null, SB=null, ME=null;
+let CFG={}; try{CFG=JSON.parse(document.getElementById('cfg').textContent)||{}}catch(e){CFG={}}
+renderStatic(); renderRoadmap();
+function setSync(cls,txt){const el=$('#sync');el.className='sync '+cls;el.textContent=txt}
+const IDKEY='tt-roadmap-member-v1';
+function forget(){ME=null;try{localStorage.removeItem(IDKEY)}catch(e){}showMe()}
+function showMe(){const b=$('#btnMe'); if(!SB){b.hidden=true;return} b.hidden=false; b.textContent=ME?('You: '+ME.name+' · change'):'Join to tick'}
+function askJoin(){const m=$('#joinModal'); $('#joinErr').textContent=''; if(ME)$('#joinName').value=ME.name; m.hidden=false; setTimeout(()=>$('#joinName').focus(),30)}
+if(CFG.supabaseUrl&&CFG.supabaseKey){
+  $('#joinName').innerHTML='<option value="">Choose…</option>'+MEMBERS.map(m=>`<option>${m}</option>`).join('');
+  $('#joinCancel').onclick=()=>{$('#joinModal').hidden=true};
+  $('#btnMe').onclick=askJoin;
+  $('#joinForm').addEventListener('submit',async e=>{e.preventDefault(); const name=$('#joinName').value, code=$('#joinCode').value; if(!name||!code){$('#joinErr').textContent='Choose your name and enter the passcode.';return}
+    $('#joinErr').textContent='Checking…'; const {data,error}=await SB.rpc('check_team_code',{p_code:code});
+    if(error){$('#joinErr').textContent='Could not check the passcode. Try again.';return}
+    if(data!==true){$('#joinErr').textContent='That passcode is not right.';return}
+    ME={name,code}; try{localStorage.setItem(IDKEY,JSON.stringify(ME))}catch(e){} $('#joinModal').hidden=true; $('#joinCode').value=''; showMe(); toast('Welcome, '+name+'. Your ticks are now shared with the team.')});
+  try{const v=JSON.parse(localStorage.getItem(IDKEY)||'null'); if(v&&MEMBERS.includes(v.name)&&v.code)ME=v}catch(e){}
+  setSync('','Connecting to team ticks…');
+  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+  sc.onerror=()=>setSync('err','Team ticks unavailable (offline?)');
+  sc.onload=async()=>{
+    SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:false}});
+    S={}; renderRoadmap(); showMe(); $('#btnReset').hidden=true; $('#lblImport').hidden=true;
+    const valid=new Set(DATA.tasks.flatMap(items));
+    const apply=row=>{ if(!row||!valid.has(row.key))return null; const had=!!S[row.key]; if(row.done){S[row.key]=Date.parse(row.at)||1; BY[row.key]=row.by_name||''} else {delete S[row.key]; delete BY[row.key]} return had!==!!row.done||row.done?row.key.split(':')[0]:null };
+    const load=async()=>{ const {data,error}=await SB.from('ticks').select('key,done,by_name,at'); if(error){setSync('err','Team ticks unavailable: '+error.message);return}
+      Object.keys(S).forEach(k=>delete S[k]); Object.keys(BY).forEach(k=>delete BY[k]); data.forEach(apply); renderRoadmap(); setSync('live','● Live: shared with the team') };
+    SB.channel('ticks-live').on('postgres_changes',{event:'*',schema:'public',table:'ticks'},p=>{ const id=apply(p.new); if(id)patchTasks([id]) })
+      .subscribe(st=>{ if(st==='SUBSCRIBED')load(); else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){setSync('err','Live updates paused: reload to refresh')} });
+    if(!ME) setTimeout(askJoin,600);
+  };
+  document.head.appendChild(sc);
+}
+(async()=>{
+  if(SB||(CFG.supabaseUrl&&CFG.supabaseKey))return;
+  if(!window.claude||typeof window.claude.use!=='function')return;
+  let db=null; try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){setSync('','Saved in this browser only (sign in to claude.ai for team ticks)');return}
+  DB=db; S={}; renderRoadmap(); setSync('','Connecting to team ticks…');
+  $('#btnReset').hidden=true; $('#lblImport').hidden=true;
+  const valid=new Set(DATA.tasks.flatMap(items));
+  let timer=setTimeout(()=>setSync('err','Team ticks not reachable yet'),10000);
+  db.collection('ticks').onSnapshot(snap=>{
+    const next={}; snap.docs.forEach(d=>{const v=d.data(); if(valid.has(d.id)&&v&&v.on===true) next[d.id]=typeof v.at==='number'?v.at:1});
+    const changed=new Set(); new Set([...Object.keys(next),...Object.keys(S)]).forEach(k=>{if(!!next[k]!==!!S[k])changed.add(k.split(':')[0])});
+    S=next; if(changed.size)patchTasks([...changed]); else refreshProgress();
+    if(!snap.metadata.fromCache){clearTimeout(timer);setSync('live','● Live: shared with the team')}
+  },err=>{clearTimeout(timer);setSync('err','Team ticks unavailable: showing last known state')});
+})();
+if(location.hash && byId[location.hash.slice(1)]) setTimeout(()=>openTask(location.hash.slice(1)),50);
+})();
+</script>
+</body>
+</html>
