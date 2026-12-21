@@ -171,7 +171,7 @@ button{font:inherit}
   <h4>Start here</h4>
   <a href="#about">1. What we are building</a>
   <a href="#team">2. Team &amp; your progress</a>
-  <a href="#howto">3. How to use this file</a>
+  <a href="#howto">3. How to use this page</a>
   <a href="#workflow">4. Working with AI agents</a>
   <a href="#common">5. Everyday prompts</a>
   <a href="#rules">6. Rules &amp; glossary</a>
@@ -214,21 +214,21 @@ button{font:inherit}
 <!-- 2 TEAM -->
 <section class="block" id="team">
   <h2>2. Team &amp; your progress</h2>
-  <p class="sub">Pick your name to see only your tasks. Progress is saved in your own browser.</p>
+  <p class="sub">Pick your name to see only your tasks. When the header shows “Live”, progress is shared with the whole team and updates for everyone.</p>
   <div class="grid g3" id="memberCards"></div>
 </section>
 
 <!-- 3 HOW TO USE -->
 <section class="block" id="howto">
-  <h2>3. How to use this file</h2>
+  <h2>3. How to use this page</h2>
   <div class="grid g2">
     <div class="tile"><b><span class="num">1</span>Choose your name</b><p>Use the <i>Everyone</i> menu at the top (or a card above). Tick <i>Ready only</i> to see tasks whose dependencies are finished.</p></div>
     <div class="tile"><b><span class="num">2</span>Open a task card</b><p>Each card has the goal, what it waits on, a full agent prompt, every step with its own prompt, and a “Done when” checklist.</p></div>
     <div class="tile"><b><span class="num">3</span>Copy a prompt into your agent</b><p>Codex or Claude Code. Start with the <a href="#common">session primer</a>, then the task prompt, then step prompts one by one.</p></div>
-    <div class="tile"><b><span class="num">4</span>Tick as you finish</b><p>Tick each step and each “Done when” item. A task turns green when everything is ticked. Then update Jira.</p></div>
+    <div class="tile"><b><span class="num">4</span>Tick as you finish</b><p>Join once with your name and the team passcode, then tick each step and each “Done when” item. A task turns green when everything is ticked. Then update Jira.</p></div>
   </div>
     <div class="flow">
-    <button class="btn" id="btnExport">⬇ Export my progress</button>
+    <button class="btn" id="btnExport">⬇ Export progress</button>
     <label class="btn" for="fileImport" id="lblImport">⬆ Import progress</label><input type="file" id="fileImport" accept="application/json" hidden>
     <button class="btn" id="btnExpand">Expand all</button>
     <button class="btn" id="btnCollapse">Collapse all</button>
@@ -239,7 +239,7 @@ button{font:inherit}
 <!-- 4 WORKFLOW -->
 <section class="block" id="workflow">
   <h2>4. Working with AI agents (Codex &amp; Claude Code)</h2>
-  <p class="sub">Lasal, Yasith, Hesara and Pasindu use <b>Codex</b>. Gayashan uses <b>Claude Code</b>. Every prompt in this file works in both.</p>
+  <p class="sub">Lasal, Yasith, Hesara and Pasindu use <b>Codex</b>. Gayashan uses <b>Claude Code</b>. Every prompt on this page works in both.</p>
   <h3>The loop for every task</h3>
   <div class="flow">
     <span>① Pick a <b>Ready</b> task in Jira → <em>In Progress</em></span><em>→</em>
