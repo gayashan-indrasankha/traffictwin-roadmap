@@ -201,7 +201,8 @@ button{font:inherit}
     <tr><td>Flow forecasting &amp; calibration (RQ5)</td><td>Flow forecasts on LargeST data, and tuning SUMO so it matches real counts.</td><td data-who="Hesara"></td></tr>
     <tr><td>CCTV counting (RQ3)</td><td>Counts vehicles per direction in our own road video with RF-DETR + ByteTrack.</td><td data-who="Gayashan"></td></tr>
     <tr><td>GPS (RQ6)</td><td>Cleans Porto taxi trips, shows speeds on a map and predicts trip time.</td><td data-who="Pasindu"></td></tr>
-    <tr><td>Backend</td><td>FastAPI server, background jobs, SQLite, CI, Docker.</td><td data-who="Hesara"></td></tr>
+    <tr><td>Backend server</td><td>FastAPI server, background jobs, SQLite and automated checks (CI).</td><td data-who="Gayashan"></td></tr>
+    <tr><td>Contracts &amp; deployment</td><td>Shared data contracts, Docker deployment and security checks.</td><td data-who="Hesara"></td></tr>
     <tr><td>Frontend</td><td>Next.js web app: shell, maps, charts, shared pages, end-to-end tests.</td><td data-who="Pasindu"></td></tr>
   </table>
   <h3>Where everything lives</h3>
@@ -315,7 +316,7 @@ const REPO = 'https://github.com/gayashan-indrasankha/TrafficTwin-AI';
 const JIRA = 'https://gayashanindrasankha.atlassian.net/browse/';
 const MEMBERS = ['Gayashan','Lasal','Yasith','Hesara','Pasindu'];
 const TOOL = {Gayashan:'Claude Code', Lasal:'Codex', Yasith:'Codex', Hesara:'Codex', Pasindu:'Codex'};
-const ROLE = {Gayashan:'CCTV vision · coordination & integration', Lasal:'Simulation & surrogate ML', Yasith:'Speed forecasting · evaluation', Hesara:'Sensors, flow, calibration · backend', Pasindu:'GPS ML · frontend'};
+const ROLE = {Gayashan:'CCTV vision · backend server · coordination', Lasal:'Simulation & surrogate ML', Yasith:'Speed forecasting · evaluation', Hesara:'Sensors, flow, calibration · contracts & deployment', Pasindu:'GPS ML · frontend'};
 const PHASE_INFO = {
   1:'Make the decisions and get the data that everything else depends on. Mostly not coding: permissions, downloads, choices.',
   2:'Build the shared base: repository rules, data contracts, backend, frontend shell, CI and the shared evaluation code. Nobody builds modules before this.',
@@ -324,7 +325,7 @@ const PHASE_INFO = {
   5:'Evaluate every model once on test data, write model cards, finish shared pages and end-to-end tests, deploy with Docker.',
   6:'Check every claim against evidence, write the report, make slides and tag the v1.0.0 release — all by 20 January.'
 };
-const COORD = new Set(['TT-001','TT-002','TT-003','TT-004','TT-006','TT-007','TT-051','TT-095','TT-096','TT-097','TT-098','TT-099']);
+const COORD = new Set(['TT-001','TT-002','TT-003','TT-004','TT-006','TT-007','TT-051','TT-095','TT-096','TT-097','TT-098','TT-099','TT-100','TT-101']);
 const GLOSSARY = [
  ['SUMO','Open-source traffic simulator. We run it headless (no window) from Python.'],
  ['Six-node benchmark','Our tiny test network S→A→B→T with a detour A→C→D→B. Closing A→B forces the detour.'],
@@ -549,7 +550,7 @@ function taskCard(t, isOpen){
   return `<details class="task${dn?' done':''}" id="${t.id}" style="--mc:var(--c-${t.owner})"${isOpen?' open':''}>
 <summary><div class="tick-big">${dn?'✓':''}</div>
 <div><div class="t-title">${t.id} · ${esc(t.title)}</div>
-<div class="t-meta">${who(t.owner)}<span>${TOOL[t.owner]}</span><span>≈ ${t.est_h} h</span><a href="${JIRA}${t.jira}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Jira ${t.jira} ↗</a><span>${esc(e.name)}</span>${t.pri==='C'?'<span class="pill stretch">Stretch — only after your must-do tasks</span>':''}${status}</div></div>
+<div class="t-meta">${who(t.owner)}<span>${TOOL[t.owner]}</span><span>${t.organising?'Organising task, hours not counted':'≈ '+t.est_h+' h'}</span><a href="${JIRA}${t.jira}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Jira ${t.jira} ↗</a><span>${esc(e.name)}</span>${t.pri==='C'?'<span class="pill stretch">Stretch — only after your must-do tasks</span>':''}${status}</div></div>
 <div class="t-right">${d}/${total} ticked<div class="mini"><i style="width:${total?d/total*100:0}%"></i></div></div></summary>
 <div class="t-body">
 <h5>Goal</h5><p class="goal">${esc(t.goal)}</p>
